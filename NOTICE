@@ -1,0 +1,19 @@
+sage-ecosystem
+Copyright 2026 ElaineJYD
+
+This repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Additional restrictions (not part of the Apache-2.0 grant):
+
+1. Brand and naming: the names "Sage", "Sage · 商务口语" and the associated logos
+   are trademarks of the copyright holder. They are NOT licensed for use in
+   derivative works, forks, package names, or marketing material.
+
+2. Data: no user data, conversation transcripts, learner error records, question
+   banks, scoring weights, grading thresholds, or production prompt files are
+   distributed with this repository. Nothing in this repository grants any right
+   to such data.
+
+3. Scope: the assets published here are generic, self-contained reference
+   implementations. They are NOT the production implementation of any commercial
+   product, and they intentionally exclude business policies and tuned parameters.

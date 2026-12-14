@@ -1,0 +1,25 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Leak guard (structural rules)
+        run: python3 scripts/check_assets.py
+      - name: Offline asset tests
+        run: |
+          if find . -name 'test_*.py' -not -path './.git/*' | grep -q .; then
+            python -m pip install -q -r requirements-dev.txt
+            python -m pytest -q
+          else
+            echo "no asset tests yet"
+          fi

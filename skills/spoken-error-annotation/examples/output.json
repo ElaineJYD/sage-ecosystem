@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "type": "grammar",
+      "subtype": "verb_form",
+      "evidence": "I am agree",
+      "suggestion": "I agree",
+      "confidence": 0.95
+    },
+    {
+      "type": "word",
+      "subtype": "collocation",
+      "evidence": "discuss about",
+      "suggestion": "discuss",
+      "confidence": 0.9
+    }
+  ],
+  "metrics": {
+    "words": 15,
+    "wpm": 100
+  }
+}

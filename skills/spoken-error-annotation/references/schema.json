@@ -1,0 +1,34 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "spoken-error-annotation output",
+  "type": "object",
+  "required": ["items", "metrics"],
+  "additionalProperties": false,
+  "properties": {
+    "items": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": ["type", "subtype", "evidence", "suggestion", "confidence"],
+        "additionalProperties": false,
+        "properties": {
+          "type": {"type": "string", "enum": ["grammar", "word"]},
+          "subtype": {"type": "string", "minLength": 1},
+          "evidence": {"type": "string", "minLength": 1},
+          "suggestion": {"type": "string", "minLength": 1},
+          "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "required": ["words", "wpm"],
+      "additionalProperties": false,
+      "properties": {
+        "words": {"type": "integer", "minimum": 0},
+        "wpm": {"type": ["integer", "null"], "minimum": 0}
+      }
+    }
+  }
+}

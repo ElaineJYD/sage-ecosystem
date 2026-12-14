@@ -1,0 +1,11 @@
+{
+  "engine": "16k_en",
+  "chunk_ms": 100,
+  "sample_rate": 16000,
+  "channels": 1,
+  "env": {
+    "TENCENT_APPID": "<appid>",
+    "TENCENT_SECRET_ID": "<secret-id>",
+    "TENCENT_SECRET_KEY": "<secret-key>"
+  }
+}

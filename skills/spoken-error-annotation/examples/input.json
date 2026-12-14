@@ -1,0 +1,12 @@
+{
+  "transcript": "I am agree with your point, and we should discuss about the budget next week.",
+  "context": "weekly business review, informal",
+  "duration_s": 9,
+  "config": {
+    "types": ["grammar", "word"],
+    "min_words": 6,
+    "min_confidence": 0.75,
+    "max_items": 3,
+    "max_per_type": 1
+  }
+}
