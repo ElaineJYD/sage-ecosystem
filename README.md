@@ -15,15 +15,9 @@ WorkSwarm and publishable to Agentic Hub.
 |---|---|
 | `plugins/error-state-machine` | available — 23 offline tests |
 | `skills/spoken-error-annotation` | available — 12 offline tests |
-| `connectors/tencent-asr-streaming` | available — 15 offline tests |
+| `connectors/tencent-asr-streaming` | available — 28 offline tests |
 
 Each asset ships with offline tests, synthetic examples and no network dependency.
-
-Per-stage manual acceptance runbooks live in [`docs/manual-test/`](docs/manual-test/README.md) —
-they cover the paths automated tests cannot reach (accounts, repository settings, publishing).
-
-See [docs/format-notes.md](docs/format-notes.md) for what the Agentic Hub publish
-dialog actually accepts (root `SKILL.md`, auto-generated `plugin.yaml`, PNG icon).
 
 ## What this repository is — and is not
 

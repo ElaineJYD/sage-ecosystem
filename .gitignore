@@ -20,5 +20,8 @@ data/
 .mypy_cache/
 .ruff_cache/
 
+# Runbooks stay local and are not published
+docs/
+
 # OS
 .DS_Store
