@@ -1,40 +1,35 @@
 # sage-ecosystem
 
-Generic ecosystem assets for [openJiuwen](https://openjiuwen.com/) — usable from
-WorkSwarm and publishable to Agentic Hub.
+[中文](README.md) | [English](README.en.md)
 
-| Asset | Type on Hub | Purpose |
+面向 [openJiuwen](https://openjiuwen.com/) 的通用生态资产，可在 WorkSwarm 中装配使用，也可发布到 Agentic Hub。
+
+| 资产 | Hub 类型 | 用途 |
 |---|---|---|
-| `connectors/tencent-asr-streaming` | 连接器 (Connector) | Turn Tencent Cloud real-time streaming ASR into a manageable connector: request signing, WS framing, 16 kHz PCM, sentence segmentation, 4008 reconnect, one-shot file transcription |
-| `skills/spoken-error-annotation` | Skill | Annotate spoken-English errors from a transcript with a generic rubric and a strict JSON contract |
-| `plugins/error-state-machine` | 插件 (Plugin) | Generic `open / fixed / postponed` state machine with injectable due-date policy and a SQLite adapter |
+| `connectors/tencent-asr-streaming` | 连接器 | 把腾讯云实时流式语音识别封装成可被智能体调用的连接器：请求签名、WS 分帧、16 kHz PCM、句尾判定、4008 重连、一次性文件转写 |
+| `skills/spoken-error-annotation` | 技能 | 用通用评分口径与严格 JSON 契约，对口语转写文本做错误标注 |
+| `plugins/error-state-machine` | 插件 | 通用的 `open / fixed / postponed` 状态机，到期策略可注入，附带 SQLite 适配 |
 
-## Status
+## 状态
 
-| Asset | State |
+| 资产 | 状态 |
 |---|---|
-| `plugins/error-state-machine` | available — 23 offline tests |
-| `skills/spoken-error-annotation` | available — 12 offline tests |
-| `connectors/tencent-asr-streaming` | available — 28 offline tests |
+| `plugins/error-state-machine` | 可用 —— 23 条离线用例 |
+| `skills/spoken-error-annotation` | 可用 —— 12 条离线用例 |
+| `connectors/tencent-asr-streaming` | 可用 —— 28 条离线用例 |
 
-Each asset ships with offline tests, synthetic examples and no network dependency.
+每件资产都自带离线用例、合成示例，不依赖网络。
 
-## What this repository is — and is not
+## 这个仓库是什么、不是什么
 
-- It is a set of **generic, self-contained reference assets**. Each one is standalone,
-  offline-testable, and free of business policy.
-- It is **not** the production implementation of any commercial product. The assets are
-  generalized equivalents: same class of mechanism, different content. Scenario data,
-  question banks, scoring weights, grading thresholds, tuned prompts and user data are
-  deliberately excluded.
-- It contains **no** user data, transcripts, learner error records or credentials.
+- 它是一组**通用、自包含的参考资产**。每件都能独立运行、离线测试，且不含业务策略。
+- 它**不是**任何商业产品的生产实现。资产是等价改写：机制同类，内容不同。场景数据、题库、评分权重、等级线、调优后的 prompt 与用户数据均已刻意排除。
+- 它**不含**任何用户数据、转写文本、学习者错误记录或凭据。
 
-## Usage
+## 使用方式
 
-Per-asset instructions live in each `README.md` / `SKILL.md`. CI runs only offline
-checks; anything requiring a real API key is opt-in and executed locally.
+各资产的用法写在各自的 `README.md` / `SKILL.md` 里。CI 只跑离线检查；需要真实 API 密钥的部分均为可选，由本地手动执行。
 
-## License
+## 许可
 
-Apache-2.0 (see [LICENSE](LICENSE)). Brand names and data are not licensed — see
-[NOTICE](NOTICE).
+Apache-2.0，见 [LICENSE](LICENSE)。品牌名称与数据不在授权范围内，见 [NOTICE](NOTICE)。
