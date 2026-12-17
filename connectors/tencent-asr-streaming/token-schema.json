@@ -1,0 +1,44 @@
+{
+  "title": "腾讯云实时语音识别授权",
+  "title_en": "Tencent Cloud ASR Authorization",
+  "description": "输入腾讯云访问密钥，用于实时语音识别。密钥仅保存在本机，不会上传。",
+  "description_en": "Enter your Tencent Cloud credentials for real-time ASR. Stored locally only.",
+  "docUrl": "https://console.cloud.tencent.com/asr",
+  "docLabel": "去腾讯云控制台获取密钥",
+  "docLabel_en": "Get credentials in Tencent Cloud Console",
+  "fields": [
+    {
+      "key": "TENCENT_APPID",
+      "label": "APPID",
+      "label_en": "APPID",
+      "type": "text",
+      "required": true,
+      "placeholder": "例如 1300000000",
+      "placeholder_en": "e.g. 1300000000",
+      "description": "语音识别服务的应用 ID",
+      "description_en": "Application ID of the ASR service"
+    },
+    {
+      "key": "TENCENT_SECRET_ID",
+      "label": "SecretId",
+      "label_en": "SecretId",
+      "type": "password",
+      "required": true,
+      "placeholder": "AKID 开头的密钥 ID",
+      "placeholder_en": "Secret ID starting with AKID",
+      "description": "访问管理里创建的子账号或主账号 SecretId",
+      "description_en": "SecretId from Tencent Cloud CAM"
+    },
+    {
+      "key": "TENCENT_SECRET_KEY",
+      "label": "SecretKey",
+      "label_en": "SecretKey",
+      "type": "password",
+      "required": true,
+      "placeholder": "与 SecretId 配对的密钥",
+      "placeholder_en": "Secret key paired with the SecretId",
+      "description": "与 SecretId 配对，仅在本机用于签名",
+      "description_en": "Paired with the SecretId, used locally for signing only"
+    }
+  ]
+}

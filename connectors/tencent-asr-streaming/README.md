@@ -57,6 +57,28 @@ async def main():
 asyncio.run(main())
 ```
 
+## 通过 MCP 接入
+
+本目录同时是一个可直接发布的 MCP 连接器包：
+
+| 文件 | 作用 |
+|---|---|
+| `manifest.json` | 资产元数据，`package_type` 为 `mcp`，指向 `mcp.json` 与 `token-schema.json` |
+| `mcp.json` | 宿主启动方式：`python3 -u bootstrap.py`，凭据通过环境变量注入 |
+| `token-schema.json` | 凭据表单：APPID、SecretId、SecretKey |
+| `bootstrap.py` | 启动脚本，把 `src/` 加入 `sys.path` 后运行 MCP stdio server |
+| `icon.png` | 512×512 图标 |
+
+本机自测（不联网）：
+
+```bash
+printf '%s\n' \
+  '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' \
+  '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' | python3 -u bootstrap.py
+```
+
+期望两行 JSON：第一行 `protocolVersion` 与 `serverInfo`，第二行四个工具定义。
+
 ## 错误处理
 
 腾讯的业务错误以 JSON 帧下发（`code != 0`）；发完最后一帧后，它**不发 WebSocket close frame** 就断开，客户端只能看到 `1006`。这两种情况都由 `finish()` 抛 `AsrError`：

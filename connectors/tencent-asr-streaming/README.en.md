@@ -66,6 +66,28 @@ async def main():
 asyncio.run(main())
 ```
 
+## Use as an MCP connector
+
+This directory is also a publishable MCP connector package:
+
+| File | Purpose |
+|---|---|
+| `manifest.json` | Asset metadata, `package_type: mcp`, points at `mcp.json` and `token-schema.json` |
+| `mcp.json` | How the host starts it: `python3 -u bootstrap.py`, credentials injected as env vars |
+| `token-schema.json` | Credential form: APPID, SecretId, SecretKey |
+| `bootstrap.py` | Puts `src/` on `sys.path`, then runs the MCP stdio server |
+| `icon.png` | 512×512 icon |
+
+Offline self-check:
+
+```bash
+printf '%s\n' \
+  '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' \
+  '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' | python3 -u bootstrap.py
+```
+
+Expect two JSON lines: `protocolVersion` plus `serverInfo`, then the four tool definitions.
+
 ## Errors
 
 Tencent sends business errors as JSON frames (`code != 0`) and, after the last

@@ -12,6 +12,9 @@ license = { text = "Apache-2.0" }
 authors = [{ name = "ElaineJYD" }]
 dependencies = ["websockets>=12"]
 
+[project.scripts]
+tencent-asr-mcp = "tencent_asr_connector.mcp_server:main"
+
 [project.optional-dependencies]
 dev = ["pytest>=8"]
 

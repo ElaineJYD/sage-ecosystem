@@ -1,0 +1,34 @@
+{
+  "version": "1.0.1",
+  "package_type": "mcp",
+  "id": "tencent-asr-streaming",
+  "name": "腾讯云实时语音识别",
+  "description": "把腾讯云实时语音识别封装为 MCP 连接器：TC3 签名、16 kHz PCM 分帧、句尾定稿、异常重连与一次性 WAV 转写。",
+  "display_name": {
+    "zh": "腾讯云实时语音识别",
+    "en": "Tencent ASR Streaming"
+  },
+  "display_description": {
+    "zh": "面向智能体的实时语音转写连接器，提供四个工具：开启会话、推送音频块、结束会话取回文本、一次性转写 WAV。协议层已处理签名、分帧、句尾标志与断线重连，调用方只处理文本。",
+    "en": "A real-time speech-to-text connector for agents. Four tools: open a session, push PCM chunks, finish and read the transcript, or transcribe a WAV file in one call. Signing, framing, sentence-final flags and reconnect are handled internally."
+  },
+  "integration": {
+    "type": "stdio-mcp",
+    "file": "mcp.json"
+  },
+  "credentials": {
+    "type": "token",
+    "file": "token-schema.json"
+  },
+  "icon": "icon.png",
+  "examples": {
+    "zh": [
+      "把 examples/demo.wav 转成文字",
+      "用英文引擎开一次实时转写，把我说的每句话返回"
+    ],
+    "en": [
+      "Transcribe examples/demo.wav",
+      "Open a real-time English transcription session and return each sentence"
+    ]
+  }
+}
