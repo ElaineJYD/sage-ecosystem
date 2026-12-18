@@ -1,0 +1,61 @@
+{
+  "package_type": "plugin",
+  "id": "error-state-machine",
+  "name": "Error State Machine",
+  "description": "Generic open / fixed / postponed state machine for recurring mistakes, with an injected due-date policy, six agent tools and a SQLite adapter. It never decides whether an attempt passed or failed.",
+  "prompt_sections": [
+    {
+      "file": "prompt_sections/guidance.md"
+    }
+  ],
+  "tools": [
+    {
+      "file": "tools/esm_tools.py",
+      "class": "EsmUpsertTool"
+    },
+    {
+      "file": "tools/esm_tools.py",
+      "class": "EsmApplyOutcomeTool"
+    },
+    {
+      "file": "tools/esm_tools.py",
+      "class": "EsmDueTool"
+    },
+    {
+      "file": "tools/esm_tools.py",
+      "class": "EsmStatsTool"
+    },
+    {
+      "file": "tools/esm_tools.py",
+      "class": "EsmRestoreTool"
+    },
+    {
+      "file": "tools/esm_tools.py",
+      "class": "EsmPostponeTool"
+    }
+  ],
+  "metadata": {
+    "version": "1.0.0",
+    "author": "ElaineJYD",
+    "license": "Apache-2.0",
+    "icon": "icon.png",
+    "tags": [
+      "error-model",
+      "spaced-review",
+      "state-machine",
+      "sqlite"
+    ],
+    "display_name": {
+      "zh": "错误状态机",
+      "en": "Error State Machine"
+    },
+    "display_description": {
+      "zh": "把「反复出错的条目」抽象成 open / fixed / postponed 状态机：判定由调用方完成，到期节奏由配置注入，插件只负责状态迁移与调度，附带 SQLite 适配器。",
+      "en": "A small state machine for items a learner keeps getting wrong. The caller decides pass / fail / unknown, the due-date policy is injected, and the plugin only applies transitions and scheduling on top of a SQLite adapter."
+    },
+    "env": [
+      "ESM_DB_PATH",
+      "ESM_POLICY_FILE"
+    ]
+  }
+}

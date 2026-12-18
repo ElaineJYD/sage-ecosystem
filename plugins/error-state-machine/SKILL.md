@@ -76,6 +76,20 @@ store.apply_outcome(item["item_id"], "pass", {"fail_delay_days": 3, "recurrence_
 - Duplicate detection is exact-string on `evidence`, not fuzzy matching.
 - No historical audit trail: only the current state and `retest_count` are kept.
 
+## Package layout and configuration
+
+`manifest.json` declares `package_type: "plugin"`, one prompt section
+(`prompt_sections/guidance.md`) and six tool classes from `tools/esm_tools.py`.
+The host instantiates each class without arguments, so two environment
+variables are mandatory at mount time:
+
+- `ESM_DB_PATH` — SQLite file that holds the items.
+- `ESM_POLICY_FILE` — JSON file with `fail_delay_days` and `recurrence_due_days`.
+
+Neither value has a default; a missing variable raises before anything is read
+or written. The HTTP server (`python -m esm.server`) is the offline surface and
+is unrelated to the published package entry.
+
 ## License
 
 Apache-2.0. See the repository `LICENSE` and `NOTICE`.

@@ -20,6 +20,37 @@ keeps only the state machine:
 pip install -e .
 ```
 
+## Publish form (Agentic Hub plugin)
+
+The package root holds `manifest.json` with `package_type: "plugin"`. It declares
+one prompt section and six tool classes from `tools/esm_tools.py`; the host
+imports that file and instantiates each class **with no arguments**, so runtime
+configuration comes from the environment:
+
+| Variable | Required | Meaning |
+|---|---|---|
+| `ESM_DB_PATH` | yes | SQLite file holding the items |
+| `ESM_POLICY_FILE` | yes | JSON file with `fail_delay_days` / `recurrence_due_days` |
+
+There are no built-in defaults: a missing variable raises before any state is
+read or written. Inside `tools/esm_tools.py` each tool opens one connection per
+call and closes it afterwards, so the plugin stays safe to mount on a host that
+runs tools concurrently.
+
+Layout:
+
+```
+manifest.json          package_type / id / prompt_sections / tools / metadata
+prompt_sections/       guidance.md — usage hint injected into the host prompt
+tools/esm_tools.py     six openjiuwen Tool subclasses (host entry)
+src/esm/               state machine, SQLite adapter, standalone HTTP server
+examples/              policy sample and a runnable demo
+tests/                 layout contract (stdlib) + host adapter contract
+```
+
+The standalone HTTP server below stays the offline / CLI surface; it is not the
+published entry point.
+
 ## Run the standalone server
 
 ```bash

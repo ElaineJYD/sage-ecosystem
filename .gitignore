@@ -14,6 +14,7 @@ data/
 *.db
 *.sqlite
 *.sqlite3
+logs/
 
 # Local tooling
 .pytest_cache/
