@@ -23,11 +23,16 @@ from typing import Any, Mapping
 
 from openjiuwen.core.foundation.tool.base import Tool, ToolCard
 
-_SRC = Path(__file__).resolve().parents[1] / "src"
-if str(_SRC) not in sys.path:
-    sys.path.insert(0, str(_SRC))
-
-from esm.server import Plugin  # noqa: E402  (path is set up above)
+_SRC = str(Path(__file__).resolve().parents[1] / "src")
+_added_src = _SRC not in sys.path
+if _added_src:
+    sys.path.insert(0, _SRC)
+try:
+    from esm.server import Plugin  # noqa: E402  (path is set up above)
+finally:
+    # the host owns the process: leave its import path exactly as we found it
+    if _added_src:
+        sys.path.remove(_SRC)
 
 DB_ENV = "ESM_DB_PATH"
 POLICY_ENV = "ESM_POLICY_FILE"
